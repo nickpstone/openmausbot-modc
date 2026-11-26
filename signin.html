@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to MausBot</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#16181d; --muted:#5f6470; --line:#d8dbe2; --accent:#1084fe; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111317; --card:#1b1e24; --text:#eceef2; --muted:#a2a7b3; --line:#30343d; --accent:#4ea3ff; --err:#f2b8b5; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text);
+         font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding:16px; }
+  main { width:100%; max-width:380px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p { margin:0 0 16px; color:var(--muted); }
+  input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; }
+  input:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  button { margin-top:14px; width:100%; padding:11px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  .err { color:var(--err); margin:10px 0 0; min-height:1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign in to MausBot</h1>
+  <p>Enter the app password shown on OpenMausBot's page in Omarchy Server. This browser then stays signed in for up to six months.</p>
+  <form method="post" action="/omarchy-signin">
+    <label for="password" hidden>Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" autofocus required>
+    <button type="submit">Sign in</button>
+    <p class="err" role="alert">{{MESSAGE}}</p>
+  </form>
+</main>
+</body>
+</html>

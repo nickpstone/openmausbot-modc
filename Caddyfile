@@ -1,0 +1,33 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+# The app's web port (not 8080: OpenMausBot probes localhost:8080 for a local model server). OpenMausBot itself only listens on loopback and on two Unix sockets; a request over a socket is
+# never the owner and needs a paired session, as in OpenMausBot's own Docker setup (deploy/local/Caddyfile).
+:8790 {
+	encode zstd gzip
+
+	handle /omarchy-signin {
+		reverse_proxy 127.0.0.1:8090
+	}
+	handle /hooks/* {
+		reverse_proxy unix//run/openmausbot/hooks.sock
+	}
+	# A browser with no OpenMausBot session goes to the password page instead of the pairing-code page.
+	@signedout {
+		path / /index.html
+		not header_regexp Cookie omb_session_
+	}
+	handle @signedout {
+		redir * /omarchy-signin 302
+	}
+	handle {
+		reverse_proxy unix//run/openmausbot/http.sock {
+			header_up X-Forwarded-Proto http
+			header_up -Accept-Encoding
+			flush_interval -1
+		}
+	}
+}
